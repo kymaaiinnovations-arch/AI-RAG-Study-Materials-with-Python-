@@ -11,15 +11,15 @@ st.title("Kyma AI Student Dashboard")
 st.write("Upload the student data CSV file to explore the dashboard.")
 
 # Upload CSV
-file = st.file_uploader(
+dummy_students = st.file_uploader(
     "Upload Student Data (CSV)",
     type=["csv"]
 )
 
-if file is not None:
+if dummy_students is not None:
 
-    # Read CSV
-    df = pd.read_csv(file)
+    # Read the uploaded CSV
+    df = pd.read_csv("dummy_students.csv")
 
     # Preview
     st.subheader("Student Data Preview")
@@ -44,3 +44,4 @@ if file is not None:
     st.dataframe(filtered_data)
 
     st.success(f"Showing students from {selected_city}")
+    df = pd.read_csv("students.csv")
